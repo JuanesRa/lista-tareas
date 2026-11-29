@@ -1,8 +1,8 @@
 // Lista de tareas - versión base
 // Por ahora solo se pueden agregar tareas y verlas en la lista.
 
-let tareas = [];
-let siguienteId = 1;
+let tareas = JSON.parse(localStorage.getItem("tareas") || "[]");
+let siguienteId = Number(localStorage.getItem("siguienteId") || 1);
 let filtro = "todas";
 
 const formulario = document.getElementById("formulario");
@@ -19,6 +19,11 @@ formulario.addEventListener("submit", (evento) => {
   mostrar();
 });
 
+function guardar() {
+  localStorage.setItem("tareas", JSON.stringify(tareas));
+  localStorage.setItem("siguienteId", String(siguienteId));
+}
+
 function tareasVisibles() {
   if (filtro === "pendientes") return tareas.filter((t) => !t.completada);
   if (filtro === "completadas") return tareas.filter((t) => t.completada);
@@ -33,6 +38,7 @@ document.querySelectorAll("#filtros button").forEach((boton) => {
 });
 
 function mostrar() {
+  guardar();
   lista.innerHTML = "";
 
   tareasVisibles().forEach((t) => {
