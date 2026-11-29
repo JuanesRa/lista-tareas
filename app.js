@@ -51,6 +51,14 @@ function mostrar() {
     });
     li.appendChild(botonEditar);
 
+    const botonEliminar = document.createElement("button");
+    botonEliminar.textContent = "Eliminar";
+    botonEliminar.addEventListener("click", () => {
+      tareas = tareas.filter((x) => x.id !== t.id);
+      mostrar();
+    });
+    li.appendChild(botonEliminar);
+
     lista.appendChild(li);
   });
 }
