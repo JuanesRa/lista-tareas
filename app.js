@@ -40,6 +40,17 @@ function mostrar() {
     });
     li.appendChild(casilla);
 
+    const botonEditar = document.createElement("button");
+    botonEditar.textContent = "Editar";
+    botonEditar.addEventListener("click", () => {
+      const nuevoTexto = prompt("Editar tarea:", t.texto);
+      if (nuevoTexto !== null && nuevoTexto.trim() !== "") {
+        t.texto = nuevoTexto.trim();
+        mostrar();
+      }
+    });
+    li.appendChild(botonEditar);
+
     lista.appendChild(li);
   });
 }
