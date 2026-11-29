@@ -65,8 +65,13 @@ li {
 
 li span { flex: 1; }
 
-css
 .completada span {
   text-decoration: line-through;
   color: #888888;
+}
+
+#filtros {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }

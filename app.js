@@ -3,6 +3,7 @@
 
 let tareas = [];
 let siguienteId = 1;
+let filtro = "todas";
 
 const formulario = document.getElementById("formulario");
 const entrada = document.getElementById("entrada");
@@ -18,17 +19,30 @@ formulario.addEventListener("submit", (evento) => {
   mostrar();
 });
 
+function tareasVisibles() {
+  if (filtro === "pendientes") return tareas.filter((t) => !t.completada);
+  if (filtro === "completadas") return tareas.filter((t) => t.completada);
+  return tareas;
+}
+
+document.querySelectorAll("#filtros button").forEach((boton) => {
+  boton.addEventListener("click", () => {
+    filtro = boton.dataset.filtro;
+    mostrar();
+  });
+});
+
 function mostrar() {
   lista.innerHTML = "";
 
-  tareas.forEach((t) => {
+  tareasVisibles().forEach((t) => {
     const li = document.createElement("li");
 
     const span = document.createElement("span");
     span.textContent = t.texto;
 
     li.appendChild(span);
-    
+
     if (t.completada) li.classList.add("completada");
 
     const casilla = document.createElement("input");
