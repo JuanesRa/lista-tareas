@@ -64,3 +64,9 @@ li {
 }
 
 li span { flex: 1; }
+
+css
+.completada span {
+  text-decoration: line-through;
+  color: #888888;
+}

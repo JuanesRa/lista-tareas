@@ -28,6 +28,18 @@ function mostrar() {
     span.textContent = t.texto;
 
     li.appendChild(span);
+    
+    if (t.completada) li.classList.add("completada");
+
+    const casilla = document.createElement("input");
+    casilla.type = "checkbox";
+    casilla.checked = t.completada;
+    casilla.addEventListener("change", () => {
+      t.completada = casilla.checked;
+      mostrar();
+    });
+    li.appendChild(casilla);
+
     lista.appendChild(li);
   });
 }
